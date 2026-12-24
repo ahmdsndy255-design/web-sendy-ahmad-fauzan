@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basketball Skill Lab - Belajar Bola Basket dari Dasar</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--biru:#0f2557;--biru2:#1b3a80;--biru-tua:#091a40;--kuning:#fff;--merah:#c8102e;--putih:#fff;--r:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Nunito','Segoe UI',system-ui,sans-serif;background:var(--biru);color:var(--putih);line-height:1.65;overflow-x:hidden}
+h1,h2,h3,h4,.btn,.logo{font-family:'Oswald','Nunito','Segoe UI',sans-serif;font-weight:600;line-height:1.25}
+a{color:var(--kuning)}
+.wrap{width:min(1080px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:var(--biru-tua);box-shadow:0 4px 18px #0003;border-radius:0 0 22px 22px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.logo{font-size:1.15rem;color:#fff;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:.86rem;padding:6px 11px;border-radius:99px}
+nav a:hover,nav a:focus-visible{background:var(--kuning);color:var(--biru-tua)}
+#menu{display:none;background:var(--kuning);color:var(--biru-tua);border:0;border-radius:99px;padding:7px 16px;font:700 .9rem inherit;cursor:pointer}
+.hero{background:var(--merah);border-radius:0 0 56px 56px;padding:64px 0 78px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff1c}
+.hero:before{width:280px;height:280px;left:-90px;top:-70px}
+.hero:after{width:200px;height:200px;right:-50px;bottom:-60px}
+.hero .wrap{display:grid;grid-template-columns:1.4fr .8fr;gap:30px;align-items:center;position:relative;z-index:1}
+.pill{display:inline-block;background:#ffffff26;border:2px dashed #ffffff80;border-radius:99px;padding:4px 16px;font-weight:800;font-size:.85rem}
+h1{font-size:clamp(2rem,5.4vw,3.5rem);margin:16px 0 12px}
+h1 span{color:#ffb3bd}
+.btn{display:inline-block;border:0;border-radius:99px;padding:13px 28px;font-size:1.05rem;cursor:pointer;text-decoration:none;background:var(--kuning);color:var(--biru-tua);box-shadow:0 6px 0 #0000002e;transition:transform .15s}
+.btn:hover{transform:translateY(-3px)}
+.btn.alt{background:#fff;color:var(--biru-tua)}
+.btn.sm{padding:8px 18px;font-size:.92rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.mascot{width:min(260px,80%);justify-self:center;animation:float 3.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(4deg)}}
+.identity{margin-top:-42px;position:relative;z-index:2;background:#fff;color:var(--biru-tua);border-radius:var(--r);padding:22px 26px;box-shadow:0 12px 30px #0003;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 22px}
+.identity small{display:block;font-weight:800;color:var(--merah)}
+.identity b{font-size:1rem}
+section{padding:58px 0 8px}
+h2{font-size:clamp(1.6rem,3.6vw,2.2rem);text-align:center}
+.lead{text-align:center;max-width:640px;margin:8px auto 28px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--biru2);border-radius:var(--r);padding:22px;border:2px solid #ffffff2e;box-shadow:0 10px 24px #0000001f;min-width:0}
+.card h3{margin-bottom:8px}
+.ico{font-size:2rem;display:block;margin-bottom:6px}
+.badge{display:inline-block;background:var(--kuning);color:var(--biru-tua);border-radius:99px;padding:2px 12px;font-weight:800;font-size:.8rem;margin-top:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:22px}
+.tab{border:2px solid #ffffff55;background:transparent;color:#fff;border-radius:99px;padding:9px 20px;font:800 .95rem 'Nunito',sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--kuning);color:var(--biru-tua);border-color:var(--kuning)}
+.panel{display:none}.panel.on{display:block;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ol,ul{padding-left:20px}li{margin:5px 0}
+.err{background:var(--merah)}
+.tip{margin-top:16px;background:var(--kuning);color:var(--biru-tua);border-radius:20px;padding:13px 18px;font-weight:700}
+.sub{margin:0 0 18px}
+.beef{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.beef div{background:var(--merah);border-radius:22px;padding:14px;text-align:center}
+.beef b{display:block;font:600 2.4rem 'Oswald',sans-serif;color:#ffb3bd}
+.thumb{display:block;position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,var(--merah),var(--biru-tua));margin:10px 0}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb span{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:var(--kuning);color:var(--biru-tua);display:grid;place-items:center;font-size:1.4rem}
+.url{display:block;font-size:.82rem;word-break:break-all;margin-bottom:10px}
+input,textarea,select{width:100%;border:2px solid transparent;border-radius:16px;padding:10px 14px;font:600 .95rem 'Nunito',sans-serif;color:var(--biru-tua);background:#fff}
+input:focus,textarea:focus{outline:3px solid var(--kuning)}
+label{display:block;font-weight:800;margin:12px 0 5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row input{flex:1 1 150px;width:auto}
+.timer{font:600 2.3rem 'Oswald',sans-serif;color:var(--kuning);margin:8px 0}
+fieldset{border:2px solid #ffffff2e;background:var(--biru2);border-radius:var(--r);padding:18px 20px;margin-bottom:16px;min-width:0}
+legend{float:left;width:100%;font-weight:800;margin-bottom:8px}
+fieldset>*{clear:both}
+.opt{display:flex;gap:10px;align-items:flex-start;font-weight:600;background:#ffffff17;border-radius:16px;padding:9px 14px;margin:7px 0;cursor:pointer}
+.opt input{width:auto;margin-top:5px;accent-color:var(--kuning)}
+.opt.ok{background:var(--kuning);color:var(--biru-tua)}
+.opt.no{background:var(--merah)}
+.why{display:none;font-size:.92rem;margin-top:8px}
+.done .why{display:block}
+#skor{margin-top:18px;text-align:center;font-weight:800;font-size:1.15rem}
+.progress{height:18px;background:#ffffff30;border-radius:99px;overflow:hidden;margin:8px 0 14px}
+.progress i{display:block;height:100%;width:0;background:var(--kuning);transition:width .3s}
+.pustaka li{margin-bottom:12px;overflow-wrap:anywhere}
+footer{margin-top:60px;background:var(--merah);text-align:center;padding:34px 16px;border-radius:44px 44px 0 0}
+
+h1,h2{text-transform:uppercase;letter-spacing:.5px}
+h2:after{content:"";display:block;width:80px;height:6px;margin:10px auto 0;background:var(--merah);transform:skewX(-30deg)}
+.hero{border-radius:0;clip-path:polygon(0 0,100% 0,100% 92%,0 100%)}
+.hero:before,.hero:after{border:6px solid #ffffff30;background:none}
+header,footer{border-radius:0}header{border-bottom:4px solid var(--merah)}
+.btn,.tab,.badge,.pill,#menu,nav a{border-radius:8px}
+.card,fieldset{border-left:6px solid var(--merah)}
+.card.err{border-left-color:#fff}
+.mascot{animation:none}
+@media(max-width:860px){
+ #menu{display:block}nav{display:none;width:100%}nav.open{display:flex}.bar{flex-wrap:wrap}
+ .hero .wrap,.two{grid-template-columns:1fr}.mascot{width:170px}
+ .identity{grid-template-columns:1fr 1fr}.beef{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){.identity{grid-template-columns:1fr}.logo{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{header,.btn,.tabs{display:none}.panel{display:block;margin-bottom:20px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,fieldset{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="#beranda">🏀 Basketball Skill Lab</a><button id="menu" aria-expanded="false">☰ Menu</button><nav><a href="#tujuan">Tujuan</a><a href="#materi">Materi</a><a href="#video">Video</a><a href="#latihan">Latihan</a><a href="#aman">Keselamatan</a><a href="#kuis">Kuis</a><a href="#evaluasi">Checklist</a><a href="#pustaka">Pustaka</a></nav></div></header>
+<main>
+<div class="hero" id="beranda"><div class="wrap"><div>
+<span class="pill">🔥 Tugas Akhir Pembelajaran Bola Basket · PJKR</span>
+<h1>Basketball Skill Lab<br><span>Belajar Bola Basket dari Dasar</span></h1>
+<p>Panduan belajar mandiri bagi mahasiswa pemula: pahami teknik, amati contoh gerak, berlatih, lalu ukur kemampuan.</p>
+<div class="actions"><a class="btn" href="#materi">Mulai Belajar ➜</a><a class="btn alt" href="#kuis">Coba Kuis</a></div>
+</div><svg class="mascot" viewBox="0 0 200 200" role="img" aria-label="Ilustrasi bola basket dan ring">
+<rect x="35" y="15" width="130" height="90" rx="6" fill="none" stroke="#fff" stroke-width="7"/><rect x="75" y="50" width="50" height="38" fill="none" stroke="#fff" stroke-width="5"/>
+<path d="M65 105H135M72 107L84 145M128 107L116 145M90 107L110 143M110 107L90 143" stroke="#fff" stroke-width="4" fill="none"/>
+<circle cx="100" cy="150" r="40" fill="#0f2557" stroke="#fff" stroke-width="5"/>
+<path d="M60 150H140M100 110V190M72 122Q96 150 72 178M128 122Q104 150 128 178" stroke="#fff" stroke-width="3" fill="none"/></svg></div></div>
+<div class="wrap identity"><div><small>Dibuat oleh</small><b>Sendy Ahmad Fauzan</b></div><div><small>NIM</small><b>24520099</b></div><div><small>Kelas</small><b>3A PJKR</b></div><div><small>Dosen Pengampu</small><b>Dr. Yopi Meirijal, M.Pd.</b></div><div><small>Mata Kuliah</small><b>Pembelajaran Bola Basket</b></div><div><small>Program Studi</small><b>PJKR · T.A. 2026/2027</b></div></div>
+
+<section id="tujuan" class="wrap"><h2>🌟 Tujuan Pembelajaran</h2><p class="lead">Setelah mengikuti pembelajaran ini, mahasiswa diharapkan mencapai target berikut.</p>
+<div class="grid"><div class="card"><span class="ico">🏀</span><h3>Dribbling</h3><p>Mahasiswa mampu melakukan minimal 20 pantulan berturut-turut dengan tangan kanan dan 20 dengan tangan kiri tanpa kehilangan kontrol bola.</p><span class="badge">Target: 20 + 20 pantulan</span></div><div class="card"><span class="ico">🤝</span><h3>Passing</h3><p>Mahasiswa mampu melakukan chest, bounce, dan overhead pass dengan minimal 7 dari 10 operan tepat sasaran pada jarak 3–4 meter.</p><span class="badge">Target: 7 dari 10</span></div><div class="card"><span class="ico">🎯</span><h3>Shooting</h3><p>Mahasiswa mampu memperagakan keempat unsur BEEF dengan benar pada minimal 4 dari 5 tembakan jarak dekat.</p><span class="badge">Target: 4 dari 5</span></div><div class="card"><span class="ico">⛹️‍♀️</span><h3>Lay-up</h3><p>Mahasiswa mampu melakukan lay-up kanan dan kiri dengan urutan langkah benar pada minimal 3 dari 5 percobaan di tiap sisi.</p><span class="badge">Target: 3 dari 5 per sisi</span></div></div></section>
+
+<section id="materi" class="wrap"><h2>📚 Materi Pembelajaran</h2><p class="lead">Pilih teknik yang ingin dipelajari.</p><div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-t="passing">🤝 Passing</button><button class="tab" role="tab" aria-selected="false" data-t="dribbling">🏀 Dribbling</button><button class="tab" role="tab" aria-selected="false" data-t="shooting">🎯 Shooting</button><button class="tab" role="tab" aria-selected="false" data-t="layup">⛹️‍♀️ Lay-up</button><button class="tab" role="tab" aria-selected="false" data-t="pivot">👟 Pivot & Footwork</button></div><div class="panel on" id="p-passing" role="tabpanel"><div style="margin-bottom:28px"><h3 class="sub">Chest Pass (operan dada)</h3><div class="two"><div class="card"><h4>✨ Langkah-langkah</h4><ol><li>Berdiri dengan kaki selebar bahu dan lutut sedikit ditekuk.</li><li>Pegang bola di depan dada dengan kedua tangan, jari terbuka dan ibu jari di belakang bola.</li><li>Langkahkan satu kaki ke arah penerima.</li><li>Dorong bola dengan meluruskan kedua lengan.</li><li>Akhiri dengan lecutan pergelangan hingga ibu jari mengarah ke bawah.</li></ol></div><div class="card err"><h4>⚠️ Kesalahan Umum</h4><ul><li>Siku terlalu terbuka ke samping.</li><li>Hanya memakai tenaga lengan tanpa melangkah.</li><li>Arah bola terlalu tinggi atau terlalu rendah dari dada penerima.</li></ul></div></div></div><div style="margin-bottom:28px"><h3 class="sub">Bounce Pass (operan pantul)</h3><div class="two"><div class="card"><h4>✨ Langkah-langkah</h4><ol><li>Gunakan posisi awal yang sama dengan chest pass.</li><li>Arahkan pandangan pada sasaran tanpa terlalu memberi tanda kepada lawan.</li><li>Langkahkan kaki dan dorong bola ke arah lantai.</li><li>Pantulkan bola pada sekitar dua pertiga jarak menuju penerima.</li><li>Pastikan pantulan sampai setinggi pinggang penerima.</li></ol></div><div class="card err"><h4>⚠️ Kesalahan Umum</h4><ul><li>Titik pantul terlalu dekat dengan pengoper sehingga bola melambung.</li><li>Titik pantul terlalu dekat dengan penerima sehingga sulit ditangkap.</li><li>Dorongan terlalu lemah sehingga mudah dipotong lawan.</li></ul></div></div></div><div style="margin-bottom:28px"><h3 class="sub">Overhead Pass (operan atas kepala)</h3><div class="two"><div class="card"><h4>✨ Langkah-langkah</h4><ol><li>Pegang bola dengan kedua tangan di atas dahi.</li><li>Jaga siku sedikit ditekuk dan badan tegak.</li><li>Langkahkan satu kaki ke depan.</li><li>Lemparkan bola dengan lecutan lengan dan pergelangan.</li><li>Arahkan bola ke dagu atau dada atas penerima.</li></ol></div><div class="card err"><h4>⚠️ Kesalahan Umum</h4><ul><li>Bola ditarik terlalu jauh ke belakang kepala sehingga mudah direbut.</li><li>Punggung melengkung berlebihan.</li><li>Tidak ada lecutan pergelangan sehingga bola melayang lambat.</li></ul></div></div></div></div><div class="panel" id="p-dribbling" role="tabpanel"><h3 class="sub">Dribbling (menggiring bola)</h3><div class="two"><div class="card"><h4>✨ Langkah-langkah</h4><ol><li>Ambil posisi siap: lutut ditekuk, punggung rata, pandangan ke depan.</li><li>Sentuh bola dengan bantalan jari, bukan telapak tangan.</li><li>Dorong bola ke lantai menggunakan pergelangan dan siku.</li><li>Jaga pantulan setinggi pinggang atau lebih rendah saat dijaga lawan.</li><li>Lindungi bola dengan lengan yang tidak menggiring.</li><li>Latih tangan kanan dan tangan kiri secara seimbang.</li></ol></div><div class="card err"><h4>⚠️ Kesalahan Umum</h4><ul><li>Selalu melihat ke arah bola.</li><li>Menepuk bola dengan telapak tangan.</li><li>Pantulan terlalu tinggi.</li><li>Melakukan double dribble atau carrying (membawa bola).</li></ul></div></div><p class="tip">💡 Jenis dasar: <i>control dribble</i> (rendah, untuk melindungi bola) dan <i>speed dribble</i> (lebih tinggi ke depan, untuk bergerak cepat).</p></div><div class="panel" id="p-shooting" role="tabpanel"><h3 class="sub">Shooting dengan Rumus BEEF</h3><div class="beef"><div><b>B</b><strong>Balance</strong><br>Kaki selebar bahu, lutut ditekuk, badan seimbang.</div><div><b>E</b><strong>Eyes</strong><br>Mata fokus pada ring sebelum dan selama menembak.</div><div><b>E</b><strong>Elbow</strong><br>Siku tangan penembak berada di bawah bola, sejajar ring.</div><div><b>F</b><strong>Follow Through</strong><br>Lengan lurus, pergelangan dilecutkan, tahan sebentar.</div></div><h3 class="sub">Urutan Gerak Menembak</h3><div class="two"><div class="card"><h4>✨ Langkah-langkah</h4><ol><li>Arahkan ujung kaki ke ring; kaki sisi tangan penembak sedikit di depan.</li><li>Letakkan tangan penembak di belakang bawah bola dan tangan penyeimbang di samping.</li><li>Tekuk lutut sambil menempatkan bola di posisi siap tembak.</li><li>Dorong dari kaki, lalu luruskan siku ke atas.</li><li>Lepaskan bola dengan putaran ke belakang (backspin) dan tahan follow through.</li></ol></div><div class="card err"><h4>⚠️ Kesalahan Umum</h4><ul><li>Siku melebar ke samping.</li><li>Tangan penyeimbang ikut mendorong bola.</li><li>Tidak menekuk lutut sehingga tembakan hanya mengandalkan lengan.</li><li>Pandangan mengikuti bola, bukan ring.</li></ul></div></div></div><div class="panel" id="p-layup" role="tabpanel"><div style="margin-bottom:28px"><h3 class="sub">Lay-up Kanan</h3><div class="two"><div class="card"><h4>✨ Langkah-langkah</h4><ol><li>Dekati ring dari sisi kanan dengan sudut kira-kira 45 derajat.</li><li>Tangkap bola saat melangkah dengan kaki kanan.</li><li>Lanjutkan langkah kedua yang lebih pendek dengan kaki kiri.</li><li>Tolakkan kaki kiri, angkat lutut kanan ke atas.</li><li>Lepaskan bola dengan tangan kanan ke sudut atas kotak pada papan pantul.</li><li>Mendarat dengan kedua kaki dan lutut mengeper.</li></ol></div><div class="card err"><h4>⚠️ Kesalahan Umum</h4><ul><li>Urutan langkah terbalik.</li><li>Melangkah lebih dari ketentuan (travelling).</li><li>Melompat terlalu jauh ke depan, bukan ke atas.</li><li>Bola dilempar terlalu keras ke papan.</li></ul></div></div></div><h3 class="sub">Lay-up Kiri</h3><div class="two"><div class="card"><h4>✨ Langkah-langkah</h4><ol><li>Dekati ring dari sisi kiri dengan sudut kira-kira 45 derajat.</li><li>Tangkap bola saat melangkah dengan kaki kiri.</li><li>Lanjutkan langkah kedua yang lebih pendek dengan kaki kanan.</li><li>Tolakkan kaki kanan, angkat lutut kiri ke atas.</li><li>Lepaskan bola dengan tangan kiri ke sudut atas kotak pada papan pantul.</li><li>Mendarat dengan kedua kaki dan lutut mengeper.</li></ol></div><div class="card err"><h4>⚠️ Kesalahan Umum</h4><ul><li>Urutan langkah terbalik.</li><li>Melangkah lebih dari ketentuan (travelling).</li><li>Melompat terlalu jauh ke depan, bukan ke atas.</li><li>Bola dilempar terlalu keras ke papan.</li></ul></div></div><p class="tip">💡 Cara mudah mengingat: lay-up kanan = <b>kanan, kiri, naik</b>. Lay-up kiri = <b>kiri, kanan, naik</b>.</p></div><div class="panel" id="p-pivot" role="tabpanel"><div style="margin-bottom:28px"><h3 class="sub">Pivot</h3><div class="two"><div class="card"><h4>✨ Langkah-langkah</h4><ol><li>Berhenti dengan seimbang sambil memegang bola.</li><li>Tentukan satu kaki sebagai poros.</li><li>Tumpukan berat badan pada bagian depan telapak kaki poros.</li><li>Putar ke depan (front pivot) atau ke belakang (reverse pivot) dengan kaki yang bebas.</li><li>Jaga lutut ditekuk dan bola dekat dengan badan.</li></ol></div><div class="card err"><h4>⚠️ Kesalahan Umum</h4><ul><li>Kaki poros terangkat atau bergeser (travelling).</li><li>Badan terlalu tegak sehingga mudah goyah.</li><li>Bola dipegang jauh dari badan.</li></ul></div></div></div><h3 class="sub">Footwork (olah kaki)</h3><div class="two"><div class="card"><h4>✨ Langkah-langkah</h4><ol><li>Mulai dari posisi siap (triple threat saat memegang bola).</li><li>Latih <i>jump stop</i>: berhenti dengan mendarat dua kaki bersamaan.</li><li>Latih <i>stride stop</i>: berhenti dengan hitungan satu-dua.</li><li>Lakukan <i>slide step</i> ke samping saat bertahan tanpa menyilangkan kaki.</li></ol></div><div class="card err"><h4>⚠️ Kesalahan Umum</h4><ul><li>Mendarat dengan lutut kaku.</li><li>Menyilangkan kaki saat bergeser bertahan.</li><li>Pandangan menunduk ke lantai.</li></ul></div></div></div></section>
+
+<section id="video" class="wrap"><h2>🎬 Video Demonstrasi</h2><p class="lead">Klik gambar atau link untuk menonton di YouTube. Link dapat diganti melalui kolom yang tersedia (tersimpan di perangkat ini saja).</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))"><div class="card video" data-i="0" data-default="https://www.youtube.com/watch?v=l7GpIZ5T2ak"><h3>Passing: Chest, Bounce, Overhead</h3><p>Latihan teknik dasar passing (Bahasa Indonesia).</p>
+<a class="thumb" href="https://www.youtube.com/watch?v=l7GpIZ5T2ak" target="_blank" rel="noopener" aria-label="Tonton video Passing: Chest, Bounce, Overhead"><img src="https://img.youtube.com/vi/l7GpIZ5T2ak/hqdefault.jpg" alt="" onerror="this.hidden=true"><span>▶</span></a>
+<a class="url" href="https://www.youtube.com/watch?v=l7GpIZ5T2ak" target="_blank" rel="noopener">https://www.youtube.com/watch?v=l7GpIZ5T2ak</a>
+<div class="row"><input type="url" id="v0" aria-label="Kolom link YouTube Passing: Chest, Bounce, Overhead" placeholder="Tempel link YouTube lain"><button class="btn sm simpan">Ganti</button><button class="btn sm alt reset">Awal</button></div><small class="msg" role="status"></small></div><div class="card video" data-i="1" data-default="https://www.youtube.com/watch?v=8qvCSEG0SIQ"><h3>Dribbling untuk Pemula</h3><p>Latihan dasar menggiring bola (Bahasa Inggris).</p>
+<a class="thumb" href="https://www.youtube.com/watch?v=8qvCSEG0SIQ" target="_blank" rel="noopener" aria-label="Tonton video Dribbling untuk Pemula"><img src="https://img.youtube.com/vi/8qvCSEG0SIQ/hqdefault.jpg" alt="" onerror="this.hidden=true"><span>▶</span></a>
+<a class="url" href="https://www.youtube.com/watch?v=8qvCSEG0SIQ" target="_blank" rel="noopener">https://www.youtube.com/watch?v=8qvCSEG0SIQ</a>
+<div class="row"><input type="url" id="v1" aria-label="Kolom link YouTube Dribbling untuk Pemula" placeholder="Tempel link YouTube lain"><button class="btn sm simpan">Ganti</button><button class="btn sm alt reset">Awal</button></div><small class="msg" role="status"></small></div><div class="card video" data-i="2" data-default="https://www.youtube.com/watch?v=MM0gq1xDJeg"><h3>Shooting BEEF</h3><p>Empat unsur BEEF saat menembak (Bahasa Inggris).</p>
+<a class="thumb" href="https://www.youtube.com/watch?v=MM0gq1xDJeg" target="_blank" rel="noopener" aria-label="Tonton video Shooting BEEF"><img src="https://img.youtube.com/vi/MM0gq1xDJeg/hqdefault.jpg" alt="" onerror="this.hidden=true"><span>▶</span></a>
+<a class="url" href="https://www.youtube.com/watch?v=MM0gq1xDJeg" target="_blank" rel="noopener">https://www.youtube.com/watch?v=MM0gq1xDJeg</a>
+<div class="row"><input type="url" id="v2" aria-label="Kolom link YouTube Shooting BEEF" placeholder="Tempel link YouTube lain"><button class="btn sm simpan">Ganti</button><button class="btn sm alt reset">Awal</button></div><small class="msg" role="status"></small></div><div class="card video" data-i="3" data-default="https://www.youtube.com/watch?v=ZIXkhpvpU1o"><h3>Lay-up Kanan &amp; Kiri</h3><p>Tahapan langkah lay-up (Bahasa Inggris).</p>
+<a class="thumb" href="https://www.youtube.com/watch?v=ZIXkhpvpU1o" target="_blank" rel="noopener" aria-label="Tonton video Lay-up Kanan &amp; Kiri"><img src="https://img.youtube.com/vi/ZIXkhpvpU1o/hqdefault.jpg" alt="" onerror="this.hidden=true"><span>▶</span></a>
+<a class="url" href="https://www.youtube.com/watch?v=ZIXkhpvpU1o" target="_blank" rel="noopener">https://www.youtube.com/watch?v=ZIXkhpvpU1o</a>
+<div class="row"><input type="url" id="v3" aria-label="Kolom link YouTube Lay-up Kanan &amp; Kiri" placeholder="Tempel link YouTube lain"><button class="btn sm simpan">Ganti</button><button class="btn sm alt reset">Awal</button></div><small class="msg" role="status"></small></div><div class="card video" data-i="4" data-default="https://www.youtube.com/watch?v=yZGe_lad1_Y"><h3>Pivot &amp; Footwork</h3><p>Olah kaki dan kaki poros (Bahasa Inggris).</p>
+<a class="thumb" href="https://www.youtube.com/watch?v=yZGe_lad1_Y" target="_blank" rel="noopener" aria-label="Tonton video Pivot &amp; Footwork"><img src="https://img.youtube.com/vi/yZGe_lad1_Y/hqdefault.jpg" alt="" onerror="this.hidden=true"><span>▶</span></a>
+<a class="url" href="https://www.youtube.com/watch?v=yZGe_lad1_Y" target="_blank" rel="noopener">https://www.youtube.com/watch?v=yZGe_lad1_Y</a>
+<div class="row"><input type="url" id="v4" aria-label="Kolom link YouTube Pivot &amp; Footwork" placeholder="Tempel link YouTube lain"><button class="btn sm simpan">Ganti</button><button class="btn sm alt reset">Awal</button></div><small class="msg" role="status"></small></div></div></section>
+
+<section id="latihan" class="wrap"><h2>⏱️ Aktivitas Latihan</h2><p class="lead">Lakukan pemanasan terlebih dahulu, lalu gunakan pengatur waktu pada tiap aktivitas.</p><div class="grid"><div class="card"><span class="badge">Aktivitas 1 · 5 menit</span><h3 style="margin-top:10px">Dribbling 5 Menit</h3><ol><li>2 menit dribble di tempat, tangan kanan dan kiri bergantian.</li><li>2 menit dribble sambil berjalan lurus dan zig-zag.</li><li>1 menit dribble tanpa melihat bola.</li></ol><div class="timer" data-s="300">05:00</div><div class="row"><button class="btn sm start">Mulai</button><button class="btn sm alt ulang">Ulang</button></div></div><div class="card"><span class="badge">Aktivitas 2 · 6 menit</span><h3 style="margin-top:10px">Passing Berpasangan</h3><ol><li>Berdiri berhadapan pada jarak 3–4 meter.</li><li>Lakukan masing-masing 10 kali chest, bounce, dan overhead pass.</li><li>Saling memberi umpan balik tentang arah operan.</li></ol><div class="timer" data-s="360">06:00</div><div class="row"><button class="btn sm start">Mulai</button><button class="btn sm alt ulang">Ulang</button></div></div><div class="card"><span class="badge">Aktivitas 3 · 8 menit</span><h3 style="margin-top:10px">Shooting BEEF</h3><ol><li>Mulai 1–2 meter dari ring.</li><li>Ucapkan “Balance, Eyes, Elbow, Follow” sebelum menembak.</li><li>Lakukan 3 set, masing-masing 5 tembakan.</li></ol><div class="timer" data-s="480">08:00</div><div class="row"><button class="btn sm start">Mulai</button><button class="btn sm alt ulang">Ulang</button></div></div><div class="card"><span class="badge">Aktivitas 4 · 7 menit</span><h3 style="margin-top:10px">Lay-up Pelan</h3><ol><li>Latih langkah tanpa bola sebanyak 5 kali tiap sisi.</li><li>Tambahkan bola dengan tempo berjalan.</li><li>Lakukan 5 lay-up kanan dan 5 lay-up kiri.</li></ol><div class="timer" data-s="420">07:00</div><div class="row"><button class="btn sm start">Mulai</button><button class="btn sm alt ulang">Ulang</button></div></div></div></section>
+
+<section id="aman" class="wrap"><h2>🛡️ Pemanasan & Keselamatan</h2><p class="lead">Persiapan yang baik mencegah cedera.</p><div class="grid"><div class="card"><span class="ico">🔥</span><h3>Pemanasan (10–15 menit)</h3><ul><li>Jogging ringan keliling lapangan 3–5 menit.</li><li>Peregangan dinamis: leg swing, lunges, arm circle.</li><li>Putaran sendi pergelangan kaki, lutut, pinggul, bahu, dan tangan.</li><li>Gerak khusus: high knees, butt kick, defensive slide.</li><li>Sentuhan bola: memutar bola di pinggang dan dribble ringan.</li></ul></div><div class="card"><span class="ico">🛡️</span><h3>Keselamatan</h3><ul><li>Gunakan sepatu olahraga yang tidak licin dan pakaian yang nyaman.</li><li>Lepaskan perhiasan dan jam tangan; potong kuku pendek.</li><li>Periksa lantai: pastikan kering dan bebas benda asing.</li><li>Minum air secara berkala.</li><li>Sampaikan kepada dosen jika memiliki riwayat cedera atau sedang tidak sehat.</li></ul></div><div class="card"><span class="ico">❄️</span><h3>Pendinginan & Penanganan</h3><ul><li>Jalan santai 3 menit dan atur napas.</li><li>Peregangan statis 15–30 detik pada betis, paha, dan bahu.</li><li>Jika nyeri, pusing, atau sesak, segera hentikan aktivitas.</li><li>Untuk cedera ringan: istirahatkan dan kompres dingin terbungkus kain.</li><li>Segera cari pertolongan medis jika bengkak berat atau tidak dapat menumpu.</li></ul></div></div></section>
+
+<section id="kuis" class="wrap"><h2>📝 Kuis Evaluasi</h2><p class="lead">10 soal pilihan ganda, masing-masing bernilai 10. Nilai tuntas minimal 70.</p>
+<form id="formKuis"><fieldset data-a="1"><legend>1. Posisi jari saat memegang bola untuk chest pass yang benar adalah…</legend><label class="opt"><input type="radio" name="q0" value="0"> A. Jari rapat di bawah bola</label><label class="opt"><input type="radio" name="q0" value="1"> B. Jari terbuka dengan ibu jari di belakang bola</label><label class="opt"><input type="radio" name="q0" value="2"> C. Bola ditahan telapak tangan</label><label class="opt"><input type="radio" name="q0" value="3"> D. Hanya satu tangan menyentuh bola</label><p class="why">💬 Jari terbuka memberi kontrol dan tenaga dorong.</p></fieldset><fieldset data-a="0"><legend>2. Operan yang paling sesuai untuk melewati bawah lengan penjaga adalah…</legend><label class="opt"><input type="radio" name="q1" value="0"> A. Bounce pass</label><label class="opt"><input type="radio" name="q1" value="1"> B. Overhead pass</label><label class="opt"><input type="radio" name="q1" value="2"> C. Chest pass</label><label class="opt"><input type="radio" name="q1" value="3"> D. Lob pass</label><p class="why">💬 Pantulan bola lewat di bawah jangkauan lengan.</p></fieldset><fieldset data-a="3"><legend>3. Pada overhead pass, bola dipegang di…</legend><label class="opt"><input type="radio" name="q2" value="0"> A. Depan perut</label><label class="opt"><input type="radio" name="q2" value="1"> B. Samping pinggang</label><label class="opt"><input type="radio" name="q2" value="2"> C. Belakang punggung</label><label class="opt"><input type="radio" name="q2" value="3"> D. Atas dahi</label><p class="why">💬 Posisi di atas dahi membuat bola aman dan siap dilempar.</p></fieldset><fieldset data-a="2"><legend>4. Saat dijaga ketat, dribble sebaiknya dilakukan…</legend><label class="opt"><input type="radio" name="q3" value="0"> A. Tinggi setinggi dada</label><label class="opt"><input type="radio" name="q3" value="1"> B. Dengan dua tangan</label><label class="opt"><input type="radio" name="q3" value="2"> C. Rendah sambil melindungi bola</label><label class="opt"><input type="radio" name="q3" value="3"> D. Sambil terus melihat bola</label><p class="why">💬 Control dribble yang rendah lebih sulit direbut.</p></fieldset><fieldset data-a="2"><legend>5. Huruf F pada rumus BEEF berarti…</legend><label class="opt"><input type="radio" name="q4" value="0"> A. Footwork</label><label class="opt"><input type="radio" name="q4" value="1"> B. Focus</label><label class="opt"><input type="radio" name="q4" value="2"> C. Follow through</label><label class="opt"><input type="radio" name="q4" value="3"> D. Fast break</label><p class="why">💬 Follow through adalah gerak lanjutan setelah bola lepas.</p></fieldset><fieldset data-a="0"><legend>6. Fungsi tangan yang tidak menembak saat shooting adalah…</legend><label class="opt"><input type="radio" name="q5" value="0"> A. Menyeimbangkan bola di samping</label><label class="opt"><input type="radio" name="q5" value="1"> B. Mendorong bola sekuatnya</label><label class="opt"><input type="radio" name="q5" value="2"> C. Menutup pandangan lawan</label><label class="opt"><input type="radio" name="q5" value="3"> D. Menahan siku</label><p class="why">💬 Tangan penyeimbang tidak ikut mendorong.</p></fieldset><fieldset data-a="1"><legend>7. Kaki tolakan pada lay-up kanan adalah kaki…</legend><label class="opt"><input type="radio" name="q6" value="0"> A. Kanan</label><label class="opt"><input type="radio" name="q6" value="1"> B. Kiri</label><label class="opt"><input type="radio" name="q6" value="2"> C. Keduanya</label><label class="opt"><input type="radio" name="q6" value="3"> D. Bebas</label><p class="why">💬 Urutannya kanan, kiri, lalu menolak dengan kaki kiri.</p></fieldset><fieldset data-a="3"><legend>8. Bola pada lay-up diarahkan ke…</legend><label class="opt"><input type="radio" name="q7" value="0"> A. Bagian depan ring</label><label class="opt"><input type="radio" name="q7" value="1"> B. Bawah papan pantul</label><label class="opt"><input type="radio" name="q7" value="2"> C. Sisi luar papan pantul</label><label class="opt"><input type="radio" name="q7" value="3"> D. Sudut atas kotak pada papan pantul</label><p class="why">💬 Sasaran tersebut membantu bola memantul masuk.</p></fieldset><fieldset data-a="0"><legend>9. Jump stop adalah gerakan berhenti dengan…</legend><label class="opt"><input type="radio" name="q8" value="0"> A. Mendarat dua kaki bersamaan</label><label class="opt"><input type="radio" name="q8" value="1"> B. Satu kaki terangkat</label><label class="opt"><input type="radio" name="q8" value="2"> C. Tiga langkah cepat</label><label class="opt"><input type="radio" name="q8" value="3"> D. Menyilangkan kaki</label><p class="why">💬 Dua kaki mendarat bersamaan sehingga badan stabil.</p></fieldset><fieldset data-a="2"><legend>10. Jika merasa pusing atau sesak saat latihan, tindakan yang tepat adalah…</legend><label class="opt"><input type="radio" name="q9" value="0"> A. Menambah tempo</label><label class="opt"><input type="radio" name="q9" value="1"> B. Tetap bermain pelan</label><label class="opt"><input type="radio" name="q9" value="2"> C. Segera berhenti dan melapor</label><label class="opt"><input type="radio" name="q9" value="3"> D. Menunggu latihan selesai</label><p class="why">💬 Keselamatan diutamakan.</p></fieldset></form>
+<div class="row" style="justify-content:center"><button class="btn" id="cek">Cek Skor</button><button class="btn alt" id="ulangKuis">Ulangi Kuis</button></div><p id="skor" role="status"></p></section>
+
+<section id="evaluasi" class="wrap"><h2>✅ Checklist & Refleksi</h2><p class="lead">Nilai kemampuanmu secara jujur setelah berlatih.</p>
+<div class="two"><div class="card"><h3>Checklist Keterampilan</h3><p id="persen"></p><div class="progress"><i id="bar"></i></div><label class="opt"><input type="checkbox" class="ck"> Dribble tangan kanan dengan kontrol baik</label><label class="opt"><input type="checkbox" class="ck"> Dribble tangan kiri dengan kontrol baik</label><label class="opt"><input type="checkbox" class="ck"> Dribble tanpa melihat bola</label><label class="opt"><input type="checkbox" class="ck"> Chest pass tepat sasaran</label><label class="opt"><input type="checkbox" class="ck"> Bounce pass dengan titik pantul yang tepat</label><label class="opt"><input type="checkbox" class="ck"> Overhead pass dengan lecutan pergelangan</label><label class="opt"><input type="checkbox" class="ck"> Shooting dengan unsur BEEF lengkap</label><label class="opt"><input type="checkbox" class="ck"> Lay-up kanan dengan langkah benar</label><label class="opt"><input type="checkbox" class="ck"> Lay-up kiri dengan langkah benar</label><label class="opt"><input type="checkbox" class="ck"> Pivot tanpa menggeser kaki poros</label><label class="opt"><input type="checkbox" class="ck"> Jump stop dengan seimbang</label><label class="opt"><input type="checkbox" class="ck"> Melakukan pemanasan dan mematuhi aturan keselamatan</label></div>
+<form class="card" id="refleksi"><h3>Form Refleksi</h3>
+<label for="nama">Nama</label><input id="nama" autocomplete="name">
+<label for="nim">NIM</label><input id="nim" inputmode="numeric">
+<label for="mudah">Teknik yang paling saya kuasai</label><textarea id="mudah" rows="2"></textarea>
+<label for="sulit">Kesulitan yang saya alami</label><textarea id="sulit" rows="3"></textarea>
+<label for="rencana">Rencana perbaikan saya</label><textarea id="rencana" rows="3"></textarea>
+<label for="rasa">Perasaan setelah belajar</label><select id="rasa"><option value="">Pilih…</option><option>😍 Sangat senang</option><option>😊 Senang</option><option>😐 Biasa saja</option><option>😅 Masih kesulitan</option></select>
+<div class="row" style="margin-top:16px"><button class="btn sm" type="submit">Simpan</button><button class="btn sm alt" type="button" id="unduh">Unduh .txt</button></div><p id="statusR" role="status"></p></form></div></section>
+
+<section id="pustaka" class="wrap"><h2>📖 Daftar Pustaka</h2><p class="lead">Sumber rujukan untuk pendalaman materi.</p><div class="card pustaka"><ul><li>FIBA. (2026). <i>Official basketball rules 2026</i>. <a href="https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-0.pdf" target="_blank" rel="noopener">assets.fiba.basketball (PDF)</a></li><li>Gels, J. (t.t.). <i>Basketball fundamentals: Footwork</i>. Coach’s Clipboard. <a href="https://www.coachesclipboard.net/Footwork.html" target="_blank" rel="noopener">https://www.coachesclipboard.net/Footwork.html</a></li><li>Huber, J. (t.t.). <i>My “beef” with BEEF: Why this shooting formula misses</i>. Breakthrough Basketball. <a href="https://www.breakthroughbasketball.com/training/beef-shooting-formula" target="_blank" rel="noopener">https://www.breakthroughbasketball.com/training/beef-shooting-formula</a></li><li>Jr. NBA. (t.t.). <i>How to dribble a basketball</i>. <a href="https://jr.nba.com/how-to-dribble-a-basketball" target="_blank" rel="noopener">https://jr.nba.com/how-to-dribble-a-basketball</a></li><li>Wissel, H. (2012). <i>Basketball: Steps to success</i> (3rd ed.). Human Kinetics.</li></ul></div></section>
+</main>
+<footer><b>Basketball Skill Lab</b><br>Sendy Ahmad Fauzan · 24520099 · 3A PJKR<br>Dosen Pengampu: Dr. Yopi Meirijal, M.Pd.<br>Program Studi PJKR · Tahun Akademik 2026/2027 🏀</footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ambil=(k,d)=>{try{const v=localStorage.getItem('sf_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const taruh=(k,v)=>{try{localStorage.setItem('sf_'+k,JSON.stringify(v));return true}catch(e){return false}};
+
+$('#menu').onclick=()=>{const o=$('nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
+$$('nav a').forEach(a=>a.onclick=()=>$('nav').classList.remove('open'));
+
+$$('.tab').forEach(t=>t.onclick=()=>{
+  $$('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  $$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+t.dataset.t));
+});
+
+/* Video */
+const idYT=u=>{const m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:\S*&)?v=|shorts\/|embed\/))([\w-]{11})/);return m?m[1]:null};
+$$('.video').forEach(c=>{
+  const i=c.dataset.i, input=$('input',c), msg=$('.msg',c);
+  const pasang=id=>{const u='https://www.youtube.com/watch?v='+id, img=$('img',c);
+    $('.thumb',c).href=u; $('.url',c).href=u; $('.url',c).textContent=u;
+    img.hidden=false; img.src='https://img.youtube.com/vi/'+id+'/hqdefault.jpg'};
+  const lama=ambil('video'+i,null); if(lama) pasang(lama);
+  $('.simpan',c).onclick=()=>{const id=idYT(input.value.trim());
+    if(!id){msg.textContent='Link belum valid. Contoh: https://youtu.be/xxxxxxxxxxx';return}
+    pasang(id);taruh('video'+i,id);input.value='';msg.textContent='Link berhasil diganti ✔'};
+  $('.reset',c).onclick=()=>{pasang(idYT(c.dataset.default));taruh('video'+i,null);msg.textContent='Kembali ke video awal.'};
+});
+
+/* Timer latihan */
+$$('.timer').forEach(t=>{
+  const card=t.parentElement, mulai=$('.start',card), total=+t.dataset.s;
+  let sisa=total, id=null, akhir=0;
+  const tampil=()=>t.textContent=String(Math.floor(sisa/60)).padStart(2,'0')+':'+String(sisa%60).padStart(2,'0');
+  const stop=label=>{clearInterval(id);id=null;mulai.textContent=label};
+  mulai.onclick=()=>{
+    if(id){stop('Lanjut');return}
+    if(!sisa) sisa=total;
+    akhir=Date.now()+sisa*1000; mulai.textContent='Jeda';
+    id=setInterval(()=>{sisa=Math.max(0,Math.round((akhir-Date.now())/1000));tampil();
+      if(!sisa){stop('Mulai');t.textContent='Selesai! 🎉'}},250);
+  };
+  $('.ulang',card).onclick=()=>{stop('Mulai');sisa=total;tampil()};
+});
+
+/* Kuis */
+$('#cek').onclick=()=>{
+  const soal=$$('#formKuis fieldset');
+  const kosong=soal.filter(f=>!$('input:checked',f));
+  if(kosong.length){$('#skor').textContent='Masih ada '+kosong.length+' soal yang belum dijawab.';kosong[0].scrollIntoView({block:'center'});return}
+  let benar=0;
+  soal.forEach(f=>{const a=+f.dataset.a, p=$('input:checked',f);
+    if(+p.value===a) benar++; else p.parentElement.classList.add('no');
+    $$('input',f)[a].parentElement.classList.add('ok');
+    $$('input',f).forEach(x=>x.disabled=true); f.classList.add('done')});
+  const n=benar*10;
+  $('#skor').textContent='Skor kamu: '+n+' / 100 ('+benar+' benar). '+(n>=80?'Hebat sekali! 🌟':n>=70?'Bagus, sudah tuntas! 👏':'Ayo pelajari lagi materinya, kamu pasti bisa 💪');
+};
+$('#ulangKuis').onclick=()=>{
+  $('#formKuis').reset();
+  $$('#formKuis .opt').forEach(o=>o.classList.remove('ok','no'));
+  $$('#formKuis input').forEach(x=>x.disabled=false);
+  $$('#formKuis fieldset').forEach(f=>f.classList.remove('done'));
+  $('#skor').textContent='';
+};
+
+/* Checklist */
+const cks=$$('.ck'), simpananCk=ambil('cek',[]);
+const hitung=()=>{const n=cks.filter(c=>c.checked).length, p=Math.round(n/cks.length*100);
+  $('#bar').style.width=p+'%';$('#persen').textContent=n+' dari '+cks.length+' keterampilan dikuasai ('+p+'%)';
+  taruh('cek',cks.map(c=>c.checked))};
+cks.forEach((c,i)=>{c.checked=!!simpananCk[i];c.onchange=hitung}); hitung();
+
+/* Refleksi */
+const isian=$$('#refleksi input,#refleksi textarea,#refleksi select'), lamaR=ambil('refleksi',{});
+isian.forEach(x=>{if(lamaR[x.id])x.value=lamaR[x.id]});
+$('#refleksi').onsubmit=ev=>{ev.preventDefault();
+  const ok=taruh('refleksi',Object.fromEntries(isian.map(x=>[x.id,x.value])));
+  $('#statusR').textContent=ok?'Refleksi tersimpan di perangkat ini ✔':'Browser tidak mengizinkan penyimpanan. Gunakan tombol Unduh.'};
+$('#unduh').onclick=()=>{
+  const teks='REFLEKSI - BASKETBALL SKILL LAB\n\n'+isian.map(x=>$('label[for="'+x.id+'"]').textContent+':\n'+(x.value||'-')).join('\n\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([teks],{type:'text/plain'}));a.download='Refleksi Basket.txt';a.click();
+};
+</script>
+</body>
+</html>
